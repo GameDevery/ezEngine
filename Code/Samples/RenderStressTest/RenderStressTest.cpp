@@ -30,9 +30,9 @@
 // first run, transform its assets once (the base data's render pipelines and materials), e.g.:
 //   ezEditorProcessor -project <sdk>/Data/Samples/RenderStressTest -transform Default
 
+#include <Core/Graphics/Geometry.h>
 #include <Core/Input/InputManager.h>
 #include <Core/World/World.h>
-#include <Core/Graphics/Geometry.h>
 #include <Foundation/Configuration/CVar.h>
 #include <Foundation/Configuration/Startup.h>
 #include <Foundation/IO/FileSystem/FileSystem.h>
@@ -62,7 +62,7 @@ namespace
 {
   constexpr ezUInt32 kSpheresPerBatch = 8000;
   constexpr float kSpacing = 1.5f;
-  constexpr float kHeight = 2.5f;    // above the ground (radius 0.5)
+  constexpr float kHeight = 2.5f;      // above the ground (radius 0.5)
   constexpr float kFloorBase = 500.0f; // the ground's size before it is scaled to the square
   constexpr float kShadowRange = 300.0f;
   constexpr float kShadowFade = 40.0f; // the last metres of the range fade out
@@ -92,10 +92,22 @@ namespace
       const ezInt32 along = t % (2 * k);
       switch (t / (2 * k))
       {
-        case 0: gx = k; gy = -k + 1 + along; break;
-        case 1: gx = k - 1 - along; gy = k; break;
-        case 2: gx = -k; gy = k - 1 - along; break;
-        default: gx = -k + 1 + along; gy = -k; break;
+        case 0:
+          gx = k;
+          gy = -k + 1 + along;
+          break;
+        case 1:
+          gx = k - 1 - along;
+          gy = k;
+          break;
+        case 2:
+          gx = -k;
+          gy = k - 1 - along;
+          break;
+        default:
+          gx = -k + 1 + along;
+          gy = -k;
+          break;
       }
     }
     // AssiduousEngine's spot (gx, gz) with Y up and right-handed is (-gx, -gz) here, so the square
